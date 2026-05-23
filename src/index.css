@@ -1,0 +1,1771 @@
+:root {
+  --felt-green-light: #145c36;
+  --felt-green-dark: #072e18;
+  --wood-brown-light: #5d2518;
+  --wood-brown-dark: #321008;
+  --gold-light: #fbe0b3;
+  --gold-primary: #dfac6c;
+  --gold-dark: #b58043;
+  --text-white: #f3f4f6;
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Base resets & layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0c0d0e;
+  color: var(--text-white);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden; /* Lock viewport completely */
+}
+
+/* Radial casino felt background */
+.casino-table {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  background: radial-gradient(circle at center, var(--felt-green-light) 0%, var(--felt-green-dark) 85%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+
+/* Felt texture overlay */
+.casino-table::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 4px 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Luxury wood border edge */
+.wood-trim {
+  border-top: 8px solid var(--wood-brown-light);
+  border-bottom: 8px solid var(--wood-brown-dark);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .wood-trim {
+    border-top: 12px solid var(--wood-brown-light);
+    border-bottom: 12px solid var(--wood-brown-dark);
+  }
+}
+
+.wood-trim::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+/* Premium Gold Text Gradient */
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Gold border element */
+.gold-border {
+  border: 1px solid var(--gold-primary);
+  box-shadow: 0 0 8px rgba(223, 172, 108, 0.3), inset 0 0 8px rgba(223, 172, 108, 0.2);
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: rgba(10, 30, 20, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(223, 172, 108, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Card container & animation rules */
+.card-container {
+  perspective: 1000px;
+  width: 76px;
+  height: 110px;
+  display: inline-block;
+  position: relative;
+  animation: dealCard 0.4s ease-out forwards;
+}
+
+@media (min-width: 640px) {
+  .card-container {
+    width: 105px;
+    height: 152px;
+  }
+}
+
+@media (min-height: 800px) and (min-width: 640px) {
+  .card-container {
+    width: 115px;
+    height: 167px;
+  }
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.card-container.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.card-back {
+  background: radial-gradient(#800e0e 0%, #400707 100%);
+  border: 3px solid var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .card-back {
+    border: 4px solid var(--text-white);
+    border-radius: 8px;
+  }
+}
+
+.card-back::before {
+  content: '';
+  position: absolute;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+/* Card pattern for back */
+.card-back-pattern {
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--gold-dark) 1px, transparent 0);
+  background-size: 6px 6px;
+  opacity: 0.25;
+}
+
+.card-front {
+  background: var(--text-white);
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* Custom CSS fallback card (used if API fails or images don't load) */
+.custom-card-face {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--text-white);
+  color: #111;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  border: 1px solid #ddd;
+}
+
+@media (min-width: 640px) {
+  .custom-card-face {
+    padding: 10px;
+  }
+}
+
+.custom-card-red {
+  color: #c92a2a;
+}
+
+.custom-card-black {
+  color: #1a1a1a;
+}
+
+.custom-card-center-suit {
+  font-size: 1.5rem;
+  text-align: center;
+  align-self: center;
+  user-select: none;
+  margin: auto 0;
+}
+
+@media (min-width: 640px) {
+  .custom-card-center-suit {
+    font-size: 2.25rem;
+  }
+}
+
+.custom-card-top-left {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .custom-card-top-left {
+    font-size: 0.875rem;
+  }
+}
+
+.custom-card-bottom-right {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.7rem;
+  line-height: 1;
+  transform: rotate(180deg);
+}
+
+@media (min-width: 640px) {
+  .custom-card-bottom-right {
+    font-size: 0.875rem;
+  }
+}
+
+/* Card Deal Animation */
+@keyframes dealCard {
+  0% {
+    opacity: 0;
+    transform: translate(30vw, -25vh) rotate(-35deg) scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* Casino Chip Design */
+.casino-chip {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-white);
+  border: 3px dashed rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+.casino-chip::before {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .casino-chip {
+    width: 60px;
+    height: 60px;
+    font-size: 1.05rem;
+    border-width: 4px;
+  }
+  .casino-chip::before {
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+  }
+}
+
+.casino-chip:hover {
+  transform: translateY(-3px) rotate(10deg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), 0 0 8px rgba(223, 172, 108, 0.4);
+}
+
+.casino-chip:active {
+  transform: translateY(0) rotate(0deg);
+}
+
+.chip-10 {
+  background: radial-gradient(#ef4444 0%, #b91c1c 100%);
+}
+
+.chip-50 {
+  background: radial-gradient(#3b82f6 0%, #1d4ed8 100%);
+}
+
+.chip-100 {
+  background: radial-gradient(#374151 0%, #111827 100%);
+}
+
+.chip-500 {
+  background: radial-gradient(#a855f7 0%, #6b21a8 100%);
+}
+
+/* Premium Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+  color: #321008;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-light);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(223, 172, 108, 0.4);
+  filter: brightness(1.05);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dark Accent Buttons */
+.btn-dark {
+  background: rgba(10, 20, 15, 0.8);
+  color: var(--gold-primary);
+  font-family: var(--font-serif);
+  border: 1px solid var(--gold-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: rgba(223, 172, 108, 0.15);
+  color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-dark:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pulse animation for betting alert */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(223, 172, 108, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(223, 172, 108, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(223, 172, 108, 0);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Deck graphics placement */
+.deck-stack-position {
+  perspective: 600px;
+  position: relative;
+}
+
+.deck-back-drawn {
+  width: 66px;
+  height: 96px;
+  border-radius: 5px;
+  background: radial-gradient(#991b1b 0%, #450a0a 100%);
+  border: 2px solid var(--text-white);
+  box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.6);
+  transform: rotateX(25deg) rotateY(-15deg);
+  position: relative;
+}
+
+.deck-back-drawn::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid var(--gold-primary);
+  border-radius: 3px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .deck-back-drawn {
+    width: 90px;
+    height: 130px;
+    border-width: 3px;
+  }
+  .deck-back-drawn::before {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-width: 1.5px;
+  }
+}
+
+/* 3D stacked deck graphics */
+.deck-stack-card {
+  position: absolute;
+  width: 66px;
+  height: 96px;
+  border-radius: 5px;
+  background: radial-gradient(#7f1d1d 0%, #450a0a 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.4);
+  transform: rotateX(25deg) rotateY(-15deg);
+  pointer-events: none;
+}
+
+.deck-stack-card::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid rgba(223, 172, 108, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .deck-stack-card {
+    width: 90px;
+    height: 130px;
+    border-width: 2px;
+  }
+  .deck-stack-card::before {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+  }
+}
+
+.deck-stack-card.layer-1 {
+  bottom: -3px;
+  right: -3px;
+  z-index: -10;
+}
+
+.deck-stack-card.layer-2 {
+  bottom: -6px;
+  right: -6px;
+  z-index: -20;
+}
+
+/* ==========================================================================
+   VANILLA LAYOUT STYLES (Replaces Tailwind grid/flex utilities)
+   ========================================================================== */
+
+/* 1. Casino Header styling */
+.casino-header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  position: relative;
+  z-index: 30;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .casino-header {
+    padding: 0.6rem 1.5rem;
+  }
+}
+
+.header-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  user-select: none;
+}
+
+.header-logo h1 {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.header-logo span {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: rgba(223, 172, 108, 0.75);
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+@media (min-width: 640px) {
+  .header-logo h1 {
+    font-size: 1.6rem;
+  }
+  .header-logo span {
+    font-size: 10px;
+    letter-spacing: 0.2rem;
+    margin-top: 4px;
+  }
+}
+
+.header-stats {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(223, 172, 108, 0.15);
+  font-size: 0.6rem;
+  color: #d1d5db;
+}
+
+@media (min-width: 640px) {
+  .header-stats {
+    gap: 1.25rem;
+    padding: 0.4rem 1.25rem;
+    font-size: 0.75rem;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-stats {
+    display: none; /* Hide statistics on very small screens to fit layout */
+  }
+}
+
+.stats-divider {
+  height: 1rem;
+  width: 1px;
+  background: rgba(223, 172, 108, 0.15);
+}
+
+@media (min-width: 640px) {
+  .stats-divider {
+    height: 1.5rem;
+  }
+}
+
+.stat-block {
+  text-align: center;
+}
+
+.stat-label {
+  color: #9ca3af;
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+
+.stat-val {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .stat-val {
+    font-size: 0.875rem;
+  }
+}
+
+.stat-val.win { color: #34d399; }
+.stat-val.lose { color: #f87171; }
+.stat-val.push { color: #9ca3af; }
+.stat-val.rate { color: var(--gold-primary); }
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .header-controls {
+    gap: 1rem;
+  }
+}
+
+.balance-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .balance-display {
+    padding-right: 0.5rem;
+  }
+}
+
+.balance-label {
+  font-size: 8px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .balance-label {
+    font-size: 10px;
+  }
+}
+
+.balance-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-serif);
+  color: #facc15;
+}
+
+@media (min-width: 640px) {
+  .balance-val {
+    font-size: 1.35rem;
+  }
+}
+
+.controls-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-left: 1px solid rgba(223, 172, 108, 0.15);
+  padding-left: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .controls-buttons {
+    gap: 0.5rem;
+    padding-left: 1rem;
+  }
+}
+
+.controls-buttons button {
+  padding: 0.35rem;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .controls-buttons button {
+    padding: 0.5rem;
+    border-radius: 6px;
+  }
+}
+
+.controls-buttons button:hover {
+  color: var(--gold-primary);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.controls-buttons button.btn-reset-danger:hover {
+  color: #f87171;
+}
+
+/* 2. Casino Board layout */
+.casino-board {
+  flex: 1; /* occupy all available vertical space */
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around; /* Distribute items evenly vertically */
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  overflow: hidden;
+}
+
+.board-upper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.board-dealer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Push dealer hand to center if deck is hidden on mobile */
+@media (min-width: 768px) {
+  .board-dealer {
+    margin-left: 80px; /* offset the deck width */
+  }
+}
+
+.board-deck {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 640px) {
+  .board-deck {
+    display: none; /* Hide deck card stack on mobile to save vertical space */
+  }
+}
+
+.board-deck-text {
+  text-align: right;
+}
+
+.board-deck-label {
+  font-size: 8px;
+  color: #9ca3af;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.board-deck-val {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-serif);
+  color: rgba(223, 172, 108, 0.9);
+}
+
+/* 3. Betting Spot (Betting Circle) */
+.betting-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+  position: relative;
+}
+
+.bet-circle {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .bet-circle {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+.bet-circle.active {
+  border-color: rgba(223, 172, 108, 0.7);
+  background: rgba(43, 14, 7, 0.25);
+  box-shadow: 0 0 15px rgba(223, 172, 108, 0.25);
+}
+
+.bet-circle-label {
+  font-size: 8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  margin-bottom: 3px;
+}
+
+@media (min-width: 640px) {
+  .bet-circle-label {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+}
+
+.bet-chip-stack {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1.5px 3px rgba(255,255,255,0.2);
+  border: 1.5px dashed rgba(255,255,255,0.45);
+}
+
+@media (min-width: 640px) {
+  .bet-chip-stack {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 0.875rem;
+    border-width: 2px;
+  }
+}
+
+.bet-circle-status {
+  font-size: 8px;
+  color: #facc15;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 640px) {
+  .bet-circle-status {
+    font-size: 9px;
+    margin-top: 6px;
+  }
+}
+
+.bet-circle-empty {
+  font-size: 0.65rem;
+  color: #4b5563;
+  font-style: italic;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .bet-circle-empty {
+    font-size: 0.75rem;
+  }
+}
+
+.board-player {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 4. Player/Dealer Hand container styling */
+.hand-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0.25rem 0;
+  margin: 0;
+}
+
+.hand-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hand-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--font-serif);
+  color: #e5e7eb;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+@media (min-width: 640px) {
+  .hand-title {
+    font-size: 1.15rem;
+    gap: 0.75rem;
+  }
+}
+
+.hand-score {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 750;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 172, 108, 0.2);
+  color: #fef08a;
+  background: rgba(10, 30, 20, 0.65);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s;
+}
+
+@media (min-width: 640px) {
+  .hand-score {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+.hand-score.bust {
+  color: #fca5a5;
+  border-color: #ef4444;
+  background: rgba(127, 29, 29, 0.55);
+}
+
+.hand-score.blackjack {
+  color: #fde047;
+  border-color: #fbbf24;
+  background: rgba(120, 53, 4, 0.55);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.cards-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 0.5rem;
+  min-height: 112px;
+}
+
+@media (min-width: 640px) {
+  .cards-row {
+    min-height: 154px;
+  }
+}
+
+@media (min-height: 800px) and (min-width: 640px) {
+  .cards-row {
+    min-height: 170px;
+  }
+}
+
+/* Beautiful dynamic card overlapping in pure CSS (handles all screen sizes!) */
+.card-item {
+  margin-right: -24px; /* standard card overlap for mobile cards of 76px width - leaves 52px visible */
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.1s;
+}
+
+.card-item:hover {
+  transform: translateY(-16px) scale(1.05);
+  z-index: 50 !important; /* bring to top of stack on hover */
+}
+
+@media (min-width: 640px) {
+  .card-item {
+    margin-right: -35px; /* overlap for medium cards of 105px width - leaves 70px visible */
+  }
+  .card-item:hover {
+    transform: translateY(-24px) scale(1.08);
+  }
+}
+
+@media (min-height: 800px) and (min-width: 640px) {
+  .card-item {
+    margin-right: -40px; /* overlap for large cards of 115px width - leaves 75px visible */
+  }
+}
+
+.card-item:last-child {
+  margin-right: 0 !important;
+}
+
+.cards-waiting-placeholder {
+  color: #4b5563;
+  font-style: italic;
+  font-size: 0.75rem;
+  border: 1.5px dashed rgba(75, 85, 99, 0.25);
+  border-radius: 8px;
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+  background: rgba(10, 30, 20, 0.35);
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .cards-waiting-placeholder {
+    font-size: 0.875rem;
+    border-width: 2px;
+    border-radius: 12px;
+    padding: 2.25rem 3.5rem;
+  }
+}
+
+/* 5. Betting Controls board */
+.betting-controls-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 95%;
+  max-width: 28rem;
+  margin: 0.25rem auto;
+  padding: 0.75rem 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .betting-controls-container {
+    padding: 1rem 1.5rem;
+    margin: 0.5rem auto;
+  }
+}
+
+.betting-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-family: var(--font-serif);
+}
+
+@media (min-width: 640px) {
+  .betting-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.bet-display-block {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .bet-display-block {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.bet-display-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin-bottom: 1px;
+}
+
+.bet-display-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: var(--font-serif);
+  color: #fde047;
+}
+
+@media (min-width: 640px) {
+  .bet-display-value {
+    font-size: 2rem;
+  }
+}
+
+.bet-display-prompt {
+  font-size: 0.65rem;
+  color: rgba(250, 204, 21, 0.75);
+  margin-top: 1px;
+  animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.chips-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .chips-row {
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.bet-actions-row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .bet-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.bet-actions-subrow {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.bet-actions-subrow button {
+  flex: 1;
+  padding: 0.5rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .bet-actions-subrow button {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+.btn-confirm-bet {
+  flex: 1;
+  max-width: 10rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .btn-confirm-bet {
+    max-width: 100%;
+    padding: 0.75rem 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .btn-confirm-bet {
+    max-width: 12rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* 6. Gameplay buttons container */
+.action-controls-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0.25rem auto;
+  padding: 0.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .action-controls-container {
+    margin: 0.75rem auto;
+  }
+}
+
+.action-buttons-group {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .action-buttons-group {
+    gap: 1rem;
+  }
+}
+
+.action-buttons-group button {
+  flex: 1;
+  padding: 0.65rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 640px) {
+  .action-buttons-group button {
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+  }
+}
+
+.dealer-drawing-msg {
+  color: #fef08a;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.6rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(234, 179, 8, 0.25);
+  animation: pulseGlow 1.8s infinite;
+}
+
+@media (min-width: 640px) {
+  .dealer-drawing-msg {
+    font-size: 0.85rem;
+    padding: 0.75rem 2rem;
+  }
+}
+
+.btn-next-round {
+  width: 12rem;
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 8px;
+}
+
+@media (min-width: 640px) {
+  .btn-next-round {
+    width: 14rem;
+    padding: 0.85rem 0;
+    font-size: 0.95rem;
+  }
+}
+
+/* 7. Status & outcomes banner styling */
+.status-banner-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 20;
+  margin: 0.25rem 0;
+}
+
+.offline-alert-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(146, 64, 14, 0.45);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #fcd34d;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.offline-dot {
+  height: 0.4rem;
+  width: 0.4rem;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+.outcome-card {
+  width: 95%;
+  max-width: 22rem;
+  padding: 0.85rem;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+@media (min-width: 640px) {
+  .outcome-card {
+    max-width: 25rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    gap: 4px;
+  }
+}
+
+.outcome-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .outcome-title {
+    font-size: 1.35rem;
+  }
+}
+
+.outcome-subtext {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  opacity: 0.85;
+}
+
+@media (min-width: 640px) {
+  .outcome-subtext {
+    font-size: 0.8rem;
+  }
+}
+
+/* 8. Rules Modal Overlay and Popups */
+.rules-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.rules-modal {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.25rem;
+  color: #e5e7eb;
+}
+
+@media (min-width: 640px) {
+  .rules-modal {
+    padding: 1.5rem;
+  }
+}
+
+.rules-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(223, 172, 108, 0.2);
+}
+
+.rules-modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-serif);
+}
+
+@media (min-width: 640px) {
+  .rules-modal-title {
+    font-size: 1.15rem;
+  }
+}
+
+.rules-modal-close {
+  color: #9ca3af;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.rules-modal-close:hover {
+  color: #fff;
+}
+
+.rules-content {
+  font-size: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  line-height: 1.4;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .rules-content {
+    font-size: 0.75rem;
+    gap: 0.75rem;
+  }
+}
+
+.rules-list {
+  list-style-type: disc;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rules-modal-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.55rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-serif);
+  border-radius: 4px;
+}
+
+@media (min-width: 640px) {
+  .rules-modal-btn {
+    margin-top: 1.25rem;
+    padding: 0.65rem 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Helper flex layout adjustments */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+
+/* ==========================================================================
+   GUIDED TOUR STYLES
+   ========================================================================== */
+.tour-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99;
+  pointer-events: auto;
+}
+
+.tour-tooltip {
+  position: fixed;
+  background: rgba(10, 30, 20, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--gold-primary);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 15px rgba(223, 172, 108, 0.3);
+  padding: 1.25rem;
+  z-index: 102;
+  width: 90%;
+  max-width: 22rem;
+  color: #e5e7eb;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tour-tooltip h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(223, 172, 108, 0.15);
+  padding-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.tour-tooltip p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #d1d5db;
+}
+
+/* box-shadow expansion creates a dark cutout mask automatically */
+.tour-highlight {
+  position: relative !important;
+  z-index: 101 !important;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65), 0 0 20px 2px var(--gold-primary) !important;
+  border-color: var(--gold-primary) !important;
+  pointer-events: none; /* prevent click during highlight */
+}
+
+@media (max-width: 640px) {
+  .tour-tooltip {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 5% !important;
+    top: auto !important;
+    transform: none !important;
+    width: 90% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Felt themes */
+.theme-felt-green {
+  --felt-green-light: #145c36;
+  --felt-green-dark: #072e18;
+}
+.theme-felt-red {
+  --felt-green-light: #881337;
+  --felt-green-dark: #4c0519;
+}
+.theme-felt-blue {
+  --felt-green-light: #1e3a8a;
+  --felt-green-dark: #172554;
+}
+.theme-felt-black {
+  --felt-green-light: #1e293b;
+  --felt-green-dark: #090d16;
+}
+
+/* Wood borders */
+.theme-wood-mahogany {
+  --wood-brown-light: #5d2518;
+  --wood-brown-dark: #321008;
+}
+.theme-wood-oak {
+  --wood-brown-light: #b45309;
+  --wood-brown-dark: #78350f;
+}
+.theme-wood-walnut {
+  --wood-brown-light: #451a03;
+  --wood-brown-dark: #1c1917;
+}
+
+/* Toast notifications */
+.achievement-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: calc(100% - 48px);
+  max-width: 20rem;
+  z-index: 200;
+  animation: slideInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE IMPROVEMENTS (Zero horizontal overflow, viewport locking,
+   adaptive spacing & vertical space saving)
+   ========================================================================== */
+
+/* Header controls and logo adjustments for small screens */
+@media (max-width: 500px) {
+  .casino-header {
+    padding: 0.25rem 0.5rem;
+  }
+  .header-logo h1 {
+    font-size: 1.05rem;
+  }
+  .header-logo span {
+    display: none !important; /* Hide subtitle on mobile */
+  }
+  .balance-display {
+    padding-right: 0.15rem;
+  }
+  .balance-label {
+    font-size: 7px;
+  }
+  .balance-val {
+    font-size: 0.95rem;
+  }
+  .controls-buttons {
+    gap: 0.15rem;
+    padding-left: 0.25rem;
+  }
+  .controls-buttons button {
+    padding: 0.25rem;
+    font-size: 0.55rem;
+  }
+}
+
+/* Custom achievements grid responsive layouts in StatsModal */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .achievements-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Dynamic cards overlap using CSS :has based on number of cards to prevent overflow */
+.cards-row:has(.card-item:nth-child(4)) .card-item {
+  margin-right: -32px;
+}
+.cards-row:has(.card-item:nth-child(5)) .card-item {
+  margin-right: -38px;
+}
+.cards-row:has(.card-item:nth-child(6)) .card-item {
+  margin-right: -44px;
+}
+
+@media (min-width: 640px) {
+  .cards-row:has(.card-item:nth-child(4)) .card-item {
+    margin-right: -45px;
+  }
+  .cards-row:has(.card-item:nth-child(5)) .card-item {
+    margin-right: -52px;
+  }
+  .cards-row:has(.card-item:nth-child(6)) .card-item {
+    margin-right: -60px;
+  }
+}
+
+/* Save critical vertical space on small screens for betting buttons */
+@media (max-width: 480px) {
+  .betting-controls-container {
+    padding: 0.5rem 0.75rem;
+    margin: 0.15rem auto;
+  }
+  .betting-title {
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .bet-display-block {
+    margin-bottom: 0.4rem;
+  }
+  .bet-display-value {
+    font-size: 1.35rem;
+  }
+  .chips-row {
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .casino-chip {
+    width: 44px;
+    height: 44px;
+    font-size: 0.8rem;
+    border-width: 2.5px;
+  }
+  .casino-chip::before {
+    width: 30px;
+    height: 30px;
+  }
+  .bet-actions-row {
+    flex-direction: row !important; /* Keep in single row to prevent vertical overflow */
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .bet-actions-subrow {
+    flex: 1.2;
+    gap: 0.35rem;
+  }
+  .bet-actions-subrow button {
+    padding: 0.45rem 0.25rem;
+    font-size: 0.65rem;
+    border-radius: 4px;
+  }
+  .btn-confirm-bet {
+    flex: 1.5;
+    max-width: 100% !important;
+    padding: 0.55rem 0.25rem;
+    font-size: 0.7rem;
+    border-radius: 4px;
+  }
+  
+  /* Scale board slightly on very small viewports */
+  .casino-board {
+    padding: 0.15rem 0.25rem;
+  }
+  .betting-spot {
+    margin: 0.25rem 0;
+  }
+  .bet-circle {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+  .bet-chip-stack {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.7rem;
+  }
+}
+
